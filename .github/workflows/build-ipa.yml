@@ -1,0 +1,41 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Cài đặt XcodeGen và tạo Project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build ứng dụng (Unsigned)
+        run: |
+          xcodebuild -project ToanTieuHoc.xcodeproj \
+            -scheme ToanTieuHoc \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build CONFIGURATION_BUILD_DIR=build
+
+      - name: Đóng gói thành file .ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/ToanTieuHoc.app Payload/
+          zip -r ToanTieuHoc.ipa Payload
+
+      - name: Tải lên file IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ToanTieuHoc-IPA
+          path: ToanTieuHoc.ipa
