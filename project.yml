@@ -1,0 +1,20 @@
+name: ToanTieuHoc
+options:
+  bundleIdPrefix: com.toantieuhoc
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  ToanTieuHoc:
+    type: application
+    platform: iOS
+    sources:
+      - ToanTieuHoc
+    settings:
+      base:
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait"
+        INFOPLIST_KEY_CFBundleDisplayName: "Toán Tiểu Học"
+        PRODUCT_BUNDLE_IDENTIFIER: com.toantieuhoc.app
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
