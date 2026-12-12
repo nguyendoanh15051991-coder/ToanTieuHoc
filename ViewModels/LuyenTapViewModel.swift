@@ -11,6 +11,7 @@ class LuyenTapViewModel: ObservableObject {
     
     let loaiBaiTap: BaiTapType
     let phamVi: PhamViSo
+    private let boDoc = DocGiaiThich()
     
     init(loaiBaiTap: BaiTapType, phamVi: PhamViSo) {
         self.loaiBaiTap = loaiBaiTap
@@ -24,6 +25,7 @@ class LuyenTapViewModel: ObservableObject {
     }
     
     func batDauLai() {
+        boDoc.dung()
         danhSachCauHoi = BoSinhCauHoi.taoDanhSachCauHoi(
             loai: loaiBaiTap,
             phamVi: phamVi,
@@ -40,10 +42,22 @@ class LuyenTapViewModel: ObservableObject {
         dapAnDaChon = so
         if so == cauHoi.dapAnDung {
             soCauDung += 1
+        } else {
+            boDoc.doc(cauHoi.giaiThich)
         }
     }
     
+    func ngheLai() {
+        guard let cauHoi = cauHoiHienTai else { return }
+        boDoc.doc(cauHoi.giaiThich)
+    }
+    
+    func dungDoc() {
+        boDoc.dung()
+    }
+    
     func cauTiepTheo() {
+        boDoc.dung()
         if viTriHienTai + 1 < danhSachCauHoi.count {
             viTriHienTai += 1
             dapAnDaChon = nil
