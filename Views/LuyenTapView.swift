@@ -58,6 +58,15 @@ struct LuyenTapView: View {
                                 Image(systemName: "lightbulb.fill")
                                 Text("Chưa đúng rồi! Cùng xem nhé:")
                                     .fontWeight(.bold)
+                                
+                                Button {
+                                    viewModel.ngheLai()
+                                } label: {
+                                    Image(systemName: "speaker.wave.2.fill")
+                                        .font(.title2)
+                                        .padding(6)
+                                }
+                                .accessibilityLabel("Nghe lại")
                             }
                             .foregroundColor(.orange)
                             
@@ -124,6 +133,7 @@ struct LuyenTapView: View {
         .navigationTitle("\(viewModel.loaiBaiTap.rawValue) (\(viewModel.phamVi.tenHienThi))")
         .navigationBarTitleDisplayMode(.inline)
         .background(Color(.systemGroupedBackground))
+        .onDisappear { viewModel.dungDoc() }
     }
     
     @ViewBuilder
