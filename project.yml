@@ -8,7 +8,11 @@ targets:
     type: application
     platform: iOS
     sources:
-      - ToanTieuHoc
+      - App
+      - Models
+      - Services
+      - ViewModels
+      - Views
     settings:
       base:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
