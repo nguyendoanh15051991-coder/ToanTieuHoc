@@ -22,7 +22,12 @@ final class DocGiaiThich {
     /// Đọc to câu hỏi (vd: "Điền số liền TRƯỚC của 5 vào ô trống")
     func docCauHoi(_ tieuDe: String) {
         // Chữ in hoa dễ bị máy đọc từng chữ cái, nên đổi sang chữ thường
-        doc(tieuDe.lowercased().replacingOccurrences(of: ":", with: ""))
+        let loiNoi = tieuDe
+            .lowercased()
+            .replacingOccurrences(of: ":", with: "")
+            .replacingOccurrences(of: "(", with: ", ")
+            .replacingOccurrences(of: ")", with: "")
+        doc(loiNoi)
     }
 
     func dung() {
