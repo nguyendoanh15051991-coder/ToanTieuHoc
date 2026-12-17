@@ -26,6 +26,11 @@ enum BaiTapType: String, CaseIterable, Identifiable {
         }
     }
     
+    /// Dạng bài có tuỳ chọn đọc to câu hỏi
+    var hoTroDocCauHoi: Bool {
+        self == .truocSau
+    }
+    
     var moTa: String {
         switch self {
         case .tachGop: return "Điền số còn thiếu vào ô trống"
