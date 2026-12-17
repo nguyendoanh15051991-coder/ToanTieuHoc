@@ -47,6 +47,11 @@ class LuyenTapViewModel: ObservableObject {
         }
     }
     
+    func docCauHoiHienTai() {
+        guard let cauHoi = cauHoiHienTai else { return }
+        boDoc.docCauHoi(cauHoi.tieuDe)
+    }
+    
     func ngheLai() {
         guard let cauHoi = cauHoiHienTai else { return }
         boDoc.doc(cauHoi.giaiThich)
