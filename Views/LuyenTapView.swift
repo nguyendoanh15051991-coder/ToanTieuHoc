@@ -3,8 +3,8 @@ import SwiftUI
 struct LuyenTapView: View {
     @StateObject private var viewModel: LuyenTapViewModel
     @Environment(\.dismiss) private var dismiss
-    /// Tuỳ chọn tự động đọc câu hỏi (nhớ lại cho lần mở sau)
-    @AppStorage("tuDongDocCauHoi") private var tuDongDocCauHoi = false
+    /// Tuỳ chọn tự động đọc câu hỏi (mặc định BẬT, nhớ lại cho lần mở sau)
+    @AppStorage("tuDongDocCauHoi") private var tuDongDocCauHoi = true
     
     init(loaiBaiTap: BaiTapType, phamVi: PhamViSo) {
         _viewModel = StateObject(wrappedValue: LuyenTapViewModel(loaiBaiTap: loaiBaiTap, phamVi: phamVi))
@@ -37,25 +37,21 @@ struct LuyenTapView: View {
                         .fontWeight(.bold)
                         .multilineTextAlignment(.center)
                     
-                    if viewModel.loaiBaiTap.hoTroDocCauHoi {
-                        Button {
-                            viewModel.docCauHoiHienTai()
-                        } label: {
-                            Image(systemName: "speaker.wave.2.circle.fill")
-                                .font(.system(size: 34))
-                                .foregroundColor(viewModel.loaiBaiTap.mauSac)
-                        }
-                        .accessibilityLabel("Đọc câu hỏi")
+                    Button {
+                        viewModel.docCauHoiHienTai()
+                    } label: {
+                        Image(systemName: "speaker.wave.2.circle.fill")
+                            .font(.system(size: 34))
+                            .foregroundColor(viewModel.loaiBaiTap.mauSac)
                     }
+                    .accessibilityLabel("Đọc câu hỏi")
                 }
                 .padding(.horizontal)
                 
-                if viewModel.loaiBaiTap.hoTroDocCauHoi {
-                    Toggle("Tự động đọc câu hỏi", isOn: $tuDongDocCauHoi)
-                        .font(.subheadline)
-                        .tint(viewModel.loaiBaiTap.mauSac)
-                        .padding(.horizontal, 24)
-                }
+                Toggle("Tự động đọc câu hỏi", isOn: $tuDongDocCauHoi)
+                    .font(.subheadline)
+                    .tint(viewModel.loaiBaiTap.mauSac)
+                    .padding(.horizontal, 24)
                 
                 khungTrucQuan(cauHoi: cauHoi)
                     .frame(height: 210)
@@ -164,9 +160,7 @@ struct LuyenTapView: View {
     }
     
     private func tuDongDocNeuBat() {
-        guard tuDongDocCauHoi,
-              viewModel.loaiBaiTap.hoTroDocCauHoi,
-              !viewModel.daHoanThanh else { return }
+        guard tuDongDocCauHoi, !viewModel.daHoanThanh else { return }
         viewModel.docCauHoiHienTai()
     }
     
